@@ -1,6 +1,6 @@
 # Pinakin Natural Farms: storefront
 
-Custom coded storefront. Plain HTML, CSS and JavaScript, no build step. Open `index.html` through any web server or host it on GitHub Pages, Vercel or cPanel.
+Custom coded storefront. Plain HTML, CSS and JavaScript. It runs on any host (GitHub Pages, Vercel, cPanel) and also by opening `index.html` directly.
 
 > **GitHub Pages preview build:** images and fonts are embedded as data URIs
 > (`assets/js/asset-map.js`, fonts inside `assets/css/main.css`) so the site
@@ -17,10 +17,17 @@ Custom coded storefront. Plain HTML, CSS and JavaScript, no build step. Open `in
 | Sections | `index.html`, each one starts with `<!-- SECTION: name -->` |
 | Colours | top of `assets/css/main.css` |
 
-After changing a CSS, JS or data file, find the current `?v=` value and replace it everywhere (`index.html` and the `import` lines in `assets/js/`), so visitors get the new files.
+Changing prices, stock or phone numbers needs no tools: edit `data/products.js`, then change the `?v=` value for it in `index.html` so visitors get the new file.
+
+To change behaviour, edit the files in `src/` and rebuild the single script the page uses:
+
+```
+npm install
+npm run build
+```
 
 ## Code map
-| File in `assets/js/` | Job |
+| File in `src/` | Job |
 |---|---|
 | `main.js` | Starts everything, header, best sellers, taps |
 | `loader.js` | Loading screen. The logo fills from real file progress |
@@ -38,7 +45,7 @@ After changing a CSS, JS or data file, find the current `?v=` value and replace 
 
 ## Design
 - Brand colours from the live site: green `#0c4c26`, amber `#e48e26`, brown `#6e4b4b`, cream `#fff6eb`. Fonts: Inria Serif and Poppins, same as the live site.
-- The 3D packs are real CSS 3D boxes. Front, spine and back are straightened from the client's own pack photos.
+- The 3D packs are placed and lit in `src/pack3d.js`, without relying on `preserve-3d`. Front, spine and back are straightened from the client's own pack photos.
 - The curve between sections is the one printed on every pack.
 - Motion uses GSAP ScrollTrigger and switches off for people who ask for reduced motion.
 

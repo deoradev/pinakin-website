@@ -4,7 +4,9 @@
    was      = old price shown with a line through it.
    siteWas  = old price on the current site that we do NOT show, because the same figure is
               used for the 200 g pack too. Confirm the printed MRP, then move it to `was`. */
-export const site = {
+window.PINAKIN = {};
+
+window.PINAKIN.site = {
   name: 'Pinakin Natural Farms',
   store: 'https://pinakinnaturalfarms.com',
   whatsapp: '919818697036', // confirm this number is on WhatsApp
@@ -14,7 +16,7 @@ export const site = {
   offer: { code: '', text: '', product: 'cashew' }, // add a code and the top bar becomes tap-to-copy
 };
 
-export const products = [
+window.PINAKIN.products = [
   {
     key: 'walnut',
     name: 'Premium Walnut Kernels',

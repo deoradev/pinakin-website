@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/share.jpg"><!-- make this a full https:// address when the domain is known -->
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/main.css?v=p20261223c">
+<link rel="stylesheet" href="assets/css/main.css?v=p20261223d">
 <style>
 /* loading screen: inlined so it shows before anything else arrives */
 .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#04210f;transition:transform .9s cubic-bezier(.76,0,.24,1)}
@@ -39,8 +39,20 @@
   <svg class="hem" viewBox="0 0 1000 132" preserveAspectRatio="none" aria-hidden="true"><path fill="#e48e26" d="M0,0H1000V132C950,107 860,80 720,74C560,68 430,90 260,92C140,94 60,72 0,2Z"/><path fill="#04210f" d="M0,0H1000V118C945,96 860,68 720,62C560,56 430,78 260,80C140,82 60,62 0,0Z"/></svg>
 </div>
 <script>
-// if anything goes wrong, never leave a shopper stuck on the loading screen
-setTimeout(function(){var l=document.getElementById('loader');if(l&&!l.classList.contains('done')){l.remove();document.documentElement.classList.remove('loading')}},13000);
+// Backup: if a script fails or never arrives, open the page anyway. Nobody gets stuck.
+(function () {
+  function open() {
+    var l = document.getElementById('loader');
+    if (l && !(window.PINAKIN && window.PINAKIN.started)) {
+      l.remove();
+      document.documentElement.classList.remove('loading');
+      document.getElementById('ann').hidden = true;
+    }
+  }
+  window.openPage = open;
+  window.addEventListener('load', function () { setTimeout(open, 1500); });
+  setTimeout(function () { window.PINAKIN && (window.PINAKIN.started = false); open(); }, 14000);
+})();
 </script>
 
 <a class="skip" href="#products">Skip to products</a>
@@ -69,10 +81,10 @@ setTimeout(function(){var l=document.getElementById('loader');if(l&&!l.classList
   </div>
   <div class="stage" id="stage">
     <div class="nuts back" aria-hidden="true"></div>
-    <button class="spin" id="heroBox" type="button" aria-label="Walnut pack. Drag to turn it."></button>
+    <button class="spin" id="heroBox" type="button" aria-label="Walnut pack. Drag to turn it."><img class="still" data-asset="assets/img/packs/walnut-front.webp" width="580" height="840" alt=""></button>
     <div class="nuts front" aria-hidden="true"></div>
     <button class="sticker glass" type="button" data-buy="walnut"><span>Walnut kernels</span><b>₹220</b><span>for 100 g</span></button>
-    <span class="hint glass" id="hint"><svg><use href="#i-turn"/></svg>Drag the box</span>
+    <span class="hint glass" id="hint"><svg><use href="#i-turn"/></svg>Spin me</span>
   </div>
   <div class="act">
     <a class="btn amber" href="#products">Shop now</a>
@@ -102,7 +114,7 @@ setTimeout(function(){var l=document.getElementById('loader');if(l&&!l.classList
 <section class="prods" id="products">
   <div class="top"><h2>Pick your pack</h2><div class="arrows"><button class="arr" type="button" data-go="-1" aria-label="Previous product"><svg><use href="#i-left"/></svg></button><button class="arr" type="button" data-go="1" aria-label="Next product"><svg><use href="#i-right"/></svg></button></div></div>
   <div class="chips" id="chips" role="group" aria-label="Filter products"></div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Products"></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Products"><p class="plain">Order any product at <a href="https://pinakinnaturalfarms.com/collections/all">pinakinnaturalfarms.com</a> or call 98186 97036.</p></div>
   <div class="prog"><span class="swipe" id="swipe"><svg><use href="#i-swipe"/></svg>Swipe</span><div class="bar"><i id="bar"></i></div><b id="count">1 / 10</b></div>
 </section>
 
@@ -239,6 +251,7 @@ setTimeout(function(){var l=document.getElementById('loader');if(l&&!l.classList
 <script src="assets/js/asset-map.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="assets/js/main.js?v=p20261223c"></script>
+<script src="data/products.js?v=p20261223d" onerror="openPage()"></script>
+<script src="assets/js/app.js?v=p20261223d" onerror="openPage()"></script>
 </body>
 </html>

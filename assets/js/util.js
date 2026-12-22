@@ -37,3 +37,6 @@ export function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
 }
+
+/** Embedded image lookup for the GitHub Pages preview build (see asset-map.js). */
+export const asset = (path) => window.PINAKIN_ASSETS?.[path] || path;

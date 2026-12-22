@@ -1,6 +1,6 @@
 /** The size buttons, used on product cards and in the order sheet. Nothing is pre-selected. */
-import { isSingleSize } from './catalogue.js?v=p20261223b';
-import { rupees } from './util.js?v=p20261223b';
+import { isSingleSize } from './catalogue.js?v=p20261223c';
+import { rupees } from './util.js?v=p20261223c';
 
 export function sizeButtons(product, selected) {
   if (isSingleSize(product)) {

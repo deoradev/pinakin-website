@@ -2,7 +2,7 @@
  * The 3D packs. Each one is a CSS box whose faces are the client's own pack photos,
  * straightened flat. A pouch has two faces, a box has six.
  */
-import { asset, clamp } from './util.js?v=p20261223b';
+import { asset, clamp } from './util.js?v=p20261223c';
 
 const LID_COLOUR = {
   walnut: '#20224f',

@@ -1,5 +1,5 @@
 /** Loose nuts, cut out of the client's own photos. */
-import { asset } from './util.js?v=p20261223b';
+import { asset } from './util.js?v=p20261223c';
 
 export function nut(name, size, style = '') {
   const img = new Image();

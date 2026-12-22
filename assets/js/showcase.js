@@ -1,8 +1,8 @@
 /** The dark full-screen scene: packs turn all the way round as you scroll. */
-import { findProduct } from './catalogue.js?v=p20261223b';
-import { nut } from './nuts.js?v=p20261223b';
-import { packHtml, REST, turnPack } from './pack3d.js?v=p20261223b';
-import { $, $$, calm, clamp, rupees } from './util.js?v=p20261223b';
+import { findProduct } from './catalogue.js?v=p20261223c';
+import { nut } from './nuts.js?v=p20261223c';
+import { packHtml, REST, turnPack } from './pack3d.js?v=p20261223c';
+import { $, $$, calm, clamp, rupees } from './util.js?v=p20261223c';
 
 const SHOWN = ['cashew', 'almond', 'chilli'];
 

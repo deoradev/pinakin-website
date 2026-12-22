@@ -1,9 +1,9 @@
 /** The product shelf: filter chips and the sideways swipe row. */
-import { findProduct, inCategory, inStock, isSingleSize, products, reducedSize } from './catalogue.js?v=p20261223b';
-import { whatsappUrl } from './orders.js?v=p20261223b';
-import { packHtml, packImage, REST, turnPack } from './pack3d.js?v=p20261223b';
-import { askForSize, sizeButtons } from './sizes.js?v=p20261223b';
-import { $, $$, calm, clamp, esc, icon, perFrame, rupees } from './util.js?v=p20261223b';
+import { findProduct, inCategory, inStock, isSingleSize, products, reducedSize } from './catalogue.js?v=p20261223c';
+import { whatsappUrl } from './orders.js?v=p20261223c';
+import { packHtml, packImage, REST, turnPack } from './pack3d.js?v=p20261223c';
+import { askForSize, sizeButtons } from './sizes.js?v=p20261223c';
+import { $, $$, calm, clamp, esc, icon, perFrame, rupees } from './util.js?v=p20261223c';
 
 const CATEGORIES = { all: 'All', dry: 'Dry fruits', spice: 'Spices', sale: 'Price drops' };
 const CARD_GAP = 14;

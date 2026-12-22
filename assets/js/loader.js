@@ -3,8 +3,8 @@
  * fonts, the opening scene and every pack on the shelf. Nothing here is a fake timer,
  * apart from a short minimum so the fill can be seen and a limit so nobody gets stuck.
  */
-import { products } from './catalogue.js?v=p20261223b';
-import { $, $$, asset, calm } from './util.js?v=p20261223b';
+import { products } from './catalogue.js?v=p20261223c';
+import { $, $$, asset, calm } from './util.js?v=p20261223c';
 
 const MIN_MS = 1400;
 const MAX_MS = 9000;

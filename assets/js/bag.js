@@ -1,6 +1,6 @@
 /** The shopping bag. Saved on the visitor's own phone, so it survives a reload. */
-import { findByVariant } from './catalogue.js?v=p20261223b';
-import { $$, clamp } from './util.js?v=p20261223b';
+import { findByVariant } from './catalogue.js?v=p20261223c';
+import { $$, clamp } from './util.js?v=p20261223c';
 
 const STORAGE_KEY = 'pinakin-bag-v1';
 export const MAX_QUANTITY = 20;

@@ -1,6 +1,6 @@
 /** Links that take an order out of this site: the live checkout and WhatsApp. */
-import { site } from './catalogue.js?v=p20261223b';
-import { rupees } from './util.js?v=p20261223b';
+import { site } from './catalogue.js?v=p20261223c';
+import { rupees } from './util.js?v=p20261223c';
 
 /**
  * @typedef {{ id: number, name: string, grams: string, price: number, quantity: number }} OrderLine

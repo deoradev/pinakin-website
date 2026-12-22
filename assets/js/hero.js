@@ -1,7 +1,7 @@
 /** The opening scene: a walnut pack you can spin, with nuts bursting out of it. */
-import { nut } from './nuts.js?v=p20261223b';
-import { packHtml, REST, turnPack } from './pack3d.js?v=p20261223b';
-import { $, calm, clamp } from './util.js?v=p20261223b';
+import { nut } from './nuts.js?v=p20261223c';
+import { packHtml, REST, turnPack } from './pack3d.js?v=p20261223c';
+import { $, calm, clamp } from './util.js?v=p20261223c';
 
 // name, x, y (in pack widths from the centre), depth, size, starting angle
 const NUTS = [

@@ -1,10 +1,10 @@
 /** The two glass sheets: one product's order, and the bag. */
-import { addToBag, bagLines, MAX_QUANTITY, setQuantity } from './bag.js?v=p20261223';
-import { findProduct, inStock, isSingleSize, packPhoto, site } from './catalogue.js?v=p20261223';
-import { checkoutUrl, orderMessage, orderTotal, whatsappUrl } from './orders.js?v=p20261223';
-import { packHtml, packImage, REST, turnPack } from './pack3d.js?v=p20261223';
-import { askForSize, sizeButtons } from './sizes.js?v=p20261223';
-import { $, asset, clamp, esc, icon, rupees, toast } from './util.js?v=p20261223';
+import { addToBag, bagLines, MAX_QUANTITY, setQuantity } from './bag.js?v=p20261223b';
+import { findProduct, inStock, isSingleSize, packPhoto, site } from './catalogue.js?v=p20261223b';
+import { checkoutUrl, orderMessage, orderTotal, whatsappUrl } from './orders.js?v=p20261223b';
+import { packHtml, packImage, REST, turnPack } from './pack3d.js?v=p20261223b';
+import { askForSize, sizeButtons } from './sizes.js?v=p20261223b';
+import { $, asset, clamp, esc, icon, rupees, toast } from './util.js?v=p20261223b';
 
 const orderSheet = $('#sheet');
 const orderBody = $('.body', orderSheet);

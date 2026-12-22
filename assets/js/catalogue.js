@@ -1,5 +1,5 @@
 /** Read-only questions about the products in data/products.js. */
-import { products, site } from '../../data/products.js?v=p20261223';
+import { products, site } from '../../data/products.js?v=p20261223b';
 
 export { products, site };
 

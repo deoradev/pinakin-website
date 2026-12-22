@@ -1,13 +1,13 @@
 /** Starts the page: loading screen, header, best sellers, taps and scroll effects. */
-import { showCount } from './bag.js?v=p20261223';
-import { findProduct, products, reducedSize, site } from './catalogue.js?v=p20261223';
-import { playHero, startHero } from './hero.js?v=p20261223';
-import { hideLoader, loadEverything } from './loader.js?v=p20261223';
-import { whatsappUrl } from './orders.js?v=p20261223';
-import { openBag, openOrder } from './sheets.js?v=p20261223';
-import { showCategory, sizeFromCard, startShelf } from './shelf.js?v=p20261223';
-import { startShowcase } from './showcase.js?v=p20261223';
-import { $, $$, asset, calm, esc, perFrame, rupees, toast } from './util.js?v=p20261223';
+import { showCount } from './bag.js?v=p20261223b';
+import { findProduct, products, reducedSize, site } from './catalogue.js?v=p20261223b';
+import { playHero, startHero } from './hero.js?v=p20261223b';
+import { hideLoader, loadEverything } from './loader.js?v=p20261223b';
+import { whatsappUrl } from './orders.js?v=p20261223b';
+import { openBag, openOrder } from './sheets.js?v=p20261223b';
+import { showCategory, sizeFromCard, startShelf } from './shelf.js?v=p20261223b';
+import { startShowcase } from './showcase.js?v=p20261223b';
+import { $, $$, asset, calm, esc, perFrame, rupees, toast } from './util.js?v=p20261223b';
 
 /* ---------- top bar ---------- */
 

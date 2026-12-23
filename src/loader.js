@@ -6,7 +6,20 @@
 import { products } from './catalogue.js';
 import { $, $$, asset, calm } from './util.js';
 
-const MIN_MS = 1400;
+const SEEN_KEY = 'pinakin-seen';
+
+/** The full opening plays once per visit. Coming back to the home page is quicker. */
+function seenBefore() {
+  try {
+    const seen = sessionStorage.getItem(SEEN_KEY);
+    sessionStorage.setItem(SEEN_KEY, '1');
+    return Boolean(seen);
+  } catch {
+    return false;
+  }
+}
+
+const MIN_MS = seenBefore() ? 350 : 1400;
 const MAX_MS = 9000;
 
 const screen = $('#loader');

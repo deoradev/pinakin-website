@@ -1,0 +1,35 @@
+<section class="flow" id="checkoutPage">
+  <ol class="stepper" aria-label="Checkout steps"><li class="was"><a href="bag.html">Bag</a></li><li id="s1" aria-current="step">Address</li><li id="s2">Pay</li></ol>
+  <div class="cols2">
+    <div>
+      <form id="form" class="form" novalidate>
+        <h1>Where should we send it?</h1>
+        <div class="field"><label for="phone">Mobile number</label><div class="pre"><span>+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="18" required aria-describedby="phone-err"></div><p class="err" id="phone-err"></p></div>
+        <div class="pair">
+          <div class="field"><label for="first">First name</label><input id="first" autocomplete="given-name" required aria-describedby="first-err"><p class="err" id="first-err"></p></div>
+          <div class="field"><label for="last">Last name</label><input id="last" autocomplete="family-name" required aria-describedby="last-err"><p class="err" id="last-err"></p></div>
+        </div>
+        <div class="field"><label for="address">House number and street</label><input id="address" autocomplete="address-line1" required aria-describedby="address-err"><p class="err" id="address-err"></p></div>
+        <div class="field"><label for="area">Area or landmark <i>(optional)</i></label><input id="area" autocomplete="address-line2"></div>
+        <div class="pair">
+          <div class="field"><label for="pin">PIN code</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" required aria-describedby="pin-err"><p class="err" id="pin-err"></p></div>
+          <div class="field"><label for="city">City</label><input id="city" autocomplete="address-level2" required aria-describedby="city-err"><p class="err" id="city-err"></p></div>
+        </div>
+        <div class="field"><label for="state">State</label><select id="state" autocomplete="address-level1" required aria-describedby="state-err"></select><p class="err" id="state-err"></p></div>
+        <div class="field"><label for="email">Email <i>(optional, for the order receipt)</i></label><input id="email" type="email" autocomplete="email" aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+        <fieldset id="pay" aria-describedby="pay-err">
+          <legend>How do you want to pay?</legend>
+          <label class="opt"><input type="radio" name="pay" value="online"><svg aria-hidden="true"><use href="#i-card"/></svg><span><b>UPI, card or net banking</b>Pay now on a secure page</span></label>
+          <label class="opt"><input type="radio" name="pay" value="cod"><svg aria-hidden="true"><use href="#i-cash"/></svg><span><b>Cash on delivery</b>Pay when it reaches you</span></label>
+          <label class="opt"><input type="radio" name="pay" value="whatsapp"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Order on WhatsApp</b>We reply and confirm with you</span></label>
+          <p class="err" id="pay-err"></p>
+        </fieldset>
+        <label class="tick"><input type="checkbox" id="remember"><span>Remember my address on this phone</span></label>
+        <button class="btn amber big wide" type="submit">Continue<small>Check everything on the next step</small></button>
+        <p class="agree">By ordering you agree to our <a href="terms.html" target="_blank">terms</a> and <a href="returns.html" target="_blank">returns policy</a>.</p>
+      </form>
+      <div id="review" hidden></div>
+    </div>
+    <details class="sum fold" id="summary"></details>
+  </div>
+</section>

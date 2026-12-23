@@ -1,0 +1,14 @@
+<style>
+/* loading screen: inlined so it shows before anything else arrives */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#04210f;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.loader .mark{position:relative;width:min(62vw,300px);aspect-ratio:420/307;overflow:hidden;background:#fff;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.loader .fill{--level:0;position:absolute;left:-60%;width:220%;top:-9%;height:122%;transform:translateY(calc((1 - var(--level))*100%))}
+.loader .fill svg{width:100%;height:100%;display:block;animation:slosh 1.6s linear infinite}
+.loader .hem{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:13vw}
+.loader.done{transform:translateY(calc(-100% - 14vw))}
+.loader.done .mark{transform:scale(1.06)}
+.loading,.loading body{overflow:hidden;background:#04210f}
+@keyframes slosh{to{transform:translateX(-22.727%)}}
+@media(prefers-reduced-motion:reduce){.loader .fill svg{animation:none}.loader{transition:opacity .3s}.loader.done{transform:none;opacity:0}}
+</style>
+<noscript><style>.loader{display:none}.loading,.loading body{overflow:auto}</style></noscript>

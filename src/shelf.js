@@ -1,9 +1,9 @@
 /** The product shelf: filter chips and the sideways swipe row. */
 import { findProduct, inCategory, inStock, isSingleSize, products, reducedSize } from './catalogue.js';
-import { whatsappUrl } from './orders.js';
+import { soldOutLink } from './buybox.js';
 import { packHtml, packImage, REST, turnPack } from './pack3d.js';
 import { askForSize, sizeButtons } from './sizes.js';
-import { $, $$, calm, clamp, esc, icon, perFrame, rupees } from './util.js';
+import { $, $$, calm, clamp, esc, perFrame, rupees } from './util.js';
 
 const CATEGORIES = { all: 'All', dry: 'Dry fruits', spice: 'Spices', sale: 'Price drops' };
 const CARD_GAP = 14;
@@ -43,8 +43,7 @@ function buyArea(product, selected) {
     return `${sizeButtons(product, selected)}
       <button class="btn amber" type="button" data-buy="${product.key}" aria-label="Buy now: ${esc(product.name)}">Buy now</button>`;
   }
-  const url = whatsappUrl(`Hello Pinakin, please tell me when ${product.name} is back in stock.`);
-  return `<a class="btn ask" href="${esc(url)}" target="_blank" rel="noopener">${icon('chat')}Tell me when it’s back</a>`;
+  return soldOutLink(product);
 }
 
 function cardHtml(product) {
@@ -57,14 +56,14 @@ function cardHtml(product) {
     : '';
 
   return `<article class="card ${inStock(product) ? '' : 'sold'}" data-key="${product.key}">
-    <div class="viz" style="--wave-line:${product.colour}">
+    <a class="viz" href="${product.url}.html" tabindex="-1" aria-hidden="true" style="--wave-line:${product.colour}">
       ${badge ? `<span class="tag glass">${badge}</span>` : ''}
       <div class="scene as-box ${cartonOn ? 'off' : ''}">${packHtml(product.key, { lazy: true })}</div>
       ${carton}
       <svg class="wave" viewBox="0 0 1000 132" preserveAspectRatio="none" aria-hidden="true"><use href="#wave"/></svg>
-    </div>
+    </a>
     <div class="info2">
-      <h3>${esc(product.name)}</h3>
+      <h3><a href="${product.url}.html">${esc(product.name)}</a></h3>
       <p>${esc(product.line)}</p>
       <div class="pr">${priceHtml(product, selected)}</div>
       ${buyArea(product, selected)}

@@ -4,8 +4,7 @@
   "private": true,
   "description": "Pinakin Natural Farms storefront",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --format=iife --target=es2019 --outfile=assets/js/app.js",
-    "watch": "npm run build -- --watch"
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": { "esbuild": "^0.28.2" }
 }

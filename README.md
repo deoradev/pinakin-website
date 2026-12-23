@@ -1,57 +1,54 @@
-# Pinakin Natural Farms: storefront
+# Pinakin Natural Farms: online store
 
-Custom coded storefront. Plain HTML, CSS and JavaScript. It runs on any host (GitHub Pages, Vercel, cPanel) and also by opening `index.html` directly.
+Custom coded website. Plain HTML, CSS and JavaScript that runs on any host (GitHub Pages, Vercel, cPanel) and also by opening `index.html` directly.
 
 > **GitHub Pages preview build:** images and fonts are embedded as data URIs
-> (`assets/js/asset-map.js`, fonts inside `assets/css/main.css`) so the site
-> can be hosted from this repo as text files. It looks and behaves exactly
-> like the original folder build. `noindex` stays on until the client's
-> domain goes live.
+> (`assets/js/asset-map.js` + per-product `asset-gallery-*.js`, fonts inside
+> `assets/css/main.css`) so the site can be hosted from this repo as text
+> files. It looks and behaves exactly like the original folder build.
+> `noindex` stays on until the client's domain goes live.
+
+## Pages
+| Page | File |
+|---|---|
+| Home | `index.html` |
+| All products, with search, filters and sorting | `shop.html` |
+| One page per product, with photo gallery | `premium-walnut-kernels.html` and nine more |
+| Bag, checkout, WhatsApp order sent | `bag.html`, `checkout.html`, `order-sent.html` |
+| Our story, help and contact | `our-story.html`, `help.html` |
+| Policies | `delivery.html`, `returns.html`, `privacy.html`, `terms.html` |
+| Page not found | `404.html` |
 
 ## Change something
 | What | Where |
 |---|---|
-| Price, size, stock, product text | `data/products.js` |
-| WhatsApp number, phones, delivery fee | `data/products.js`, `site` block (the visible phone numbers are also in `index.html`) |
-| Offer code in the top bar | `data/products.js`, `offer.code`. Add a code and the bar becomes tap-to-copy |
-| Sections | `index.html`, each one starts with `<!-- SECTION: name -->` |
-| Colours | top of `assets/css/main.css` |
+| Price, size, stock, product text, photos | `data/products.js` |
+| WhatsApp number, phones, delivery fee, offer code | `data/products.js`, `site` block |
+| Text on a page | `src/pages/`, then build |
+| Header, footer, page titles | `scripts/build.mjs`, then build |
+| Look | `assets/css/main.css` (shared and home), `assets/css/pages.css` (other pages) |
 
-Changing prices, stock or phone numbers needs no tools: edit `data/products.js`, then change the `?v=` value for it in `index.html` so visitors get the new file.
-
-To change behaviour, edit the files in `src/` and rebuild the single script the page uses:
+Prices and stock need no build. For everything else:
 
 ```
 npm install
 npm run build
 ```
 
-## Code map
-| File in `src/` | Job |
-|---|---|
-| `main.js` | Starts everything, header, best sellers, taps |
-| `loader.js` | Loading screen. The logo fills from real file progress |
-| `hero.js`, `showcase.js` | The two animated scenes |
-| `pack3d.js` | Builds, turns and lights the 3D packs |
-| `shelf.js`, `sizes.js` | Product row, filters, size buttons |
-| `sheets.js`, `bag.js` | Order sheet and bag |
-| `orders.js` | Checkout and WhatsApp links |
-| `catalogue.js`, `util.js` | Product lookups and small helpers |
+The build writes the HTML pages in the main folder, so edit `src/pages/`, not those files.
 
-## How buying works
-1. Shopper picks a size. Nothing is pre-selected.
-2. **Buy now** opens the client's live, secure checkout with that exact item and quantity.
-3. **WhatsApp** opens a ready-written order. **Add to bag** keeps items on the phone.
+## How an order works
+1. The shopper picks a size. Nothing is pre-selected.
+2. Checkout takes the address and payment choice, then shows everything once more.
+3. **UPI, card or cash on delivery:** opens the client's live secure payment page with the items and address filled in.
+4. **WhatsApp:** opens a message with the full order and address, ready to send.
 
-## Design
-- Brand colours from the live site: green `#0c4c26`, amber `#e48e26`, brown `#6e4b4b`, cream `#fff6eb`. Fonts: Inria Serif and Poppins, same as the live site.
-- The 3D packs are placed and lit in `src/pack3d.js`, without relying on `preserve-3d`. Front, spine and back are straightened from the client's own pack photos.
-- The curve between sections is the one printed on every pack.
-- Motion uses GSAP ScrollTrigger and switches off for people who ask for reduced motion.
+This site never sees card details. The bag is kept in the shopper's browser. The address is kept only if they tick the box.
 
 ## Before going live
-- Remove the `noindex` line in `index.html`.
-- Change `og:image` in `index.html` to a full `https://` address, so WhatsApp shows the share picture.
-- Settle the open questions in the hand-over message.
+- Confirm the items marked `CONFIRM WITH CLIENT` in `src/pages/returns.html` and `src/pages/terms.html`.
+- Remove the `noindex` line in `scripts/build.mjs`.
+- Change `og:image` there to a full `https://` address, so WhatsApp shows the share picture.
+- The payment page belongs to the current store. If that store closes, connect a payment gateway first.
 
-Facts were checked on 23 Dec 2026.
+Facts and prices were checked on 23 December 2026.

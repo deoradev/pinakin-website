@@ -1,0 +1,16 @@
+<section class="band">
+  <h1>All products</h1>
+  <form class="search" role="search" id="searchForm">
+    <label class="vh" for="search">Search products</label>
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="search" type="search" placeholder="Search almonds, turmeric…" autocomplete="off" enterkeyhint="search">
+  </form>
+  <svg class="wave" viewBox="0 0 1000 132" preserveAspectRatio="none" aria-hidden="true"><use href="#wave"/></svg>
+</section>
+<section class="shop">
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Filter products"></div>
+    <div class="sort"><b id="found" aria-live="polite"></b><label for="sort">Sort by</label><select id="sort" aria-label="Sort by"><option value="top">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+  </div>
+  <div class="pgrid" id="grid"></div>
+</section>

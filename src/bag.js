@@ -8,9 +8,23 @@ export const MAX_QUANTITY = 20;
 /** @type {{ id: number, q: number }[]} */
 let items = load();
 
+/**
+ * The bag has to survive moving between pages. localStorage does that on a real website.
+ * window.name is the fallback for previews and private windows where storage is blocked.
+ */
+function read() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return saved;
+  } catch {
+    // storage is blocked
+  }
+  return window.name.startsWith(STORAGE_KEY) ? window.name.slice(STORAGE_KEY.length) : null;
+}
+
 function load() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(read());
     if (!Array.isArray(saved)) return [];
     // drop anything that has sold out or no longer exists
     return saved
@@ -25,8 +39,9 @@ function save() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   } catch {
-    // private browsing: the bag still works until the page closes
+    // storage is blocked: window.name below still carries the bag
   }
+  window.name = STORAGE_KEY + JSON.stringify(items);
   showCount();
 }
 
@@ -38,9 +53,11 @@ export function showCount() {
   });
 }
 
-export function addToBag(id, quantity) {
+/** With atLeast, an item already in the bag is not added twice (used by Buy now). */
+export function addToBag(id, quantity, { atLeast = false } = {}) {
   const existing = items.find((i) => i.id === id);
-  if (existing) existing.q = Math.min(MAX_QUANTITY, existing.q + quantity);
+  if (existing)
+    existing.q = atLeast ? Math.max(existing.q, quantity) : Math.min(MAX_QUANTITY, existing.q + quantity);
   else items.push({ id, q: Math.min(MAX_QUANTITY, quantity) });
   save();
 }
@@ -50,6 +67,11 @@ export function setQuantity(id, quantity) {
   items = items
     .map((i) => (i.id === id ? { id, q: Math.min(MAX_QUANTITY, quantity) } : i))
     .filter((i) => i.q > 0);
+  save();
+}
+
+export function emptyBag() {
+  items = [];
   save();
 }
 

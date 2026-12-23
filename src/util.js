@@ -30,12 +30,19 @@ export function perFrame(fn) {
 }
 
 let toastTimer;
-export function toast(message) {
+/** @param {{ label: string, href: string }} [link] */
+export function toast(message, link) {
   const el = $('#toast');
   el.textContent = message;
+  if (link) {
+    const a = document.createElement('a');
+    a.href = link.href;
+    a.textContent = link.label;
+    el.append(a);
+  }
   el.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+  toastTimer = setTimeout(() => el.classList.remove('on'), link ? 4500 : 2200);
 }
 
 /** Embedded image lookup for the GitHub Pages preview build (see asset-map.js). */

@@ -451,7 +451,7 @@ h1 {
   display: grid;
   place-items: center;
   min-height: calc(var(--w) * 1.55);
-  margin-top: 84px;
+  margin-top: 10px;
 }
 .spin {
   cursor: grab;
@@ -509,10 +509,10 @@ h1 {
 .sticker {
   position: absolute;
   z-index: 6;
-  left: calc(50% + var(--w) * 0.16);
-  top: -80px;
+  left: calc(50% + var(--w) * 0.42);
+  top: -38px;
   display: grid;
-  padding: 9px 20px 9px 12px;
+  padding: 6px 17px 6px 10px;
   border: none;
   text-align: left;
   font-size: 11px;
@@ -531,7 +531,7 @@ h1 {
   animation: flagwave 1.9s ease-in-out infinite;
 }
 .sticker b {
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1.1;
 }
 @keyframes flagwave {

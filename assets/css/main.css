@@ -509,7 +509,7 @@ h1 {
 .sticker {
   position: absolute;
   z-index: 6;
-  left: calc(50% + var(--w) * 0.28);
+  left: calc(50% + var(--w) * 0.4);
   top: -46px;
   display: grid;
   padding: 10px 26px 10px 16px;
@@ -522,8 +522,8 @@ h1 {
   white-space: nowrap;
   color: #24130a;
   background:
-    linear-gradient(102deg, transparent 8%, #ffffff40 22%, transparent 38%, #00000014 55%, transparent 70%, #ffffff2e 84%, transparent 96%),
-    linear-gradient(100deg, #f6b04a, var(--amber) 52%, #dc841c);
+    linear-gradient(102deg, transparent 6%, #ffffff59 20%, transparent 36%, #0000001f 54%, transparent 68%, #ffffff40 83%, transparent 97%),
+    linear-gradient(155deg, #ffd092 0%, #f6b04a 34%, var(--amber) 62%, #cf7a14 100%);
   background-size: 220% 100%, 100% 100%;
   clip-path: polygon(0 9%, 8% 5%, 18% 2%, 30% 4%, 42% 7%, 54% 5%, 66% 2%, 78% 4%, 90% 7%, 100% 5%, 98% 22%, 96.5% 40%, 98% 58%, 96.5% 76%, 100% 94%, 90% 96%, 78% 99%, 66% 96%, 54% 93%, 42% 96%, 30% 99%, 18% 96%, 8% 93%, 0 95%, 1.5% 76%, 3% 58%, 1.5% 40%, 3% 24%);
   filter: drop-shadow(0 16px 18px #02140a73);

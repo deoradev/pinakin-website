@@ -451,7 +451,7 @@ h1 {
   display: grid;
   place-items: center;
   min-height: calc(var(--w) * 1.55);
-  margin-top: 10px;
+  margin-top: 84px;
 }
 .spin {
   cursor: grab;
@@ -506,33 +506,11 @@ h1 {
   will-change: transform;
 }
 /* small wavy cloth price flag beside the pack, fluttering in the wind */
-.flagpole {
-  position: absolute;
-  z-index: 6;
-  left: calc(50% + var(--w) * 0.52 - 3.5px);
-  top: calc(9% - 8px);
-  width: 4px;
-  height: 118px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #a06a33, #6b431c 60%, #4a2c10);
-  box-shadow: 0 6px 12px -6px #02140ab3;
-  pointer-events: none;
-}
-.flagpole::after {
-  content: '';
-  position: absolute;
-  left: -2.5px;
-  top: -6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe2b8, var(--amber) 60%, #8c4a08);
-}
 .sticker {
   position: absolute;
   z-index: 6;
-  left: calc(50% + var(--w) * 0.52);
-  top: 9%;
+  left: calc(50% + var(--w) * 0.16);
+  top: -80px;
   display: grid;
   padding: 9px 20px 9px 12px;
   border: none;

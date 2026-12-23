@@ -113,6 +113,21 @@ handle.addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 
+/* cloth wave: animated turbulence bends the price flag like fabric in wind */
+if (!calm) {
+  const noise = document.getElementById('clothNoise');
+  const disp = document.getElementById('clothDisp');
+  if (noise && disp) {
+    const tick = (t) => {
+      const s = t / 1000;
+      noise.setAttribute('baseFrequency', `${0.01 + 0.003 * Math.sin(s * 1.7)} ${0.055 + 0.02 * Math.sin(s * 2.3)}`);
+      disp.setAttribute('scale', String(4.2 + 1.6 * Math.sin(s * 2.3 + 0.8)));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+
 export function startHero() {
   measure();
   addEventListener('resize', measure);

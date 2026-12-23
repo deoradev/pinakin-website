@@ -526,7 +526,7 @@ h1 {
     linear-gradient(155deg, #ffd092 0%, #f6b04a 34%, var(--amber) 62%, #cf7a14 100%);
   background-size: 220% 100%, 100% 100%;
   clip-path: polygon(0 9%, 8% 5%, 18% 2%, 30% 4%, 42% 7%, 54% 5%, 66% 2%, 78% 4%, 90% 7%, 100% 5%, 98% 22%, 96.5% 40%, 98% 58%, 96.5% 76%, 100% 94%, 90% 96%, 78% 99%, 66% 96%, 54% 93%, 42% 96%, 30% 99%, 18% 96%, 8% 93%, 0 95%, 1.5% 76%, 3% 58%, 1.5% 40%, 3% 24%);
-  filter: drop-shadow(0 16px 18px #02140a73);
+  filter: url(#cloth) drop-shadow(0 16px 18px #02140a73);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transform-origin: 0 50%;
